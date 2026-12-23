@@ -1,0 +1,4 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-ink text-paper font-sans antialiased}
+h1,h2,h3{@apply font-serif}
+:focus-visible{@apply outline outline-2 outline-offset-4 outline-electric}

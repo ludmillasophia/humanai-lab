@@ -1,0 +1,1 @@
+export default{content:["./index.html","./src/**/*.{ts,tsx}"],theme:{extend:{colors:{ink:"#08080d",graphite:"#14141c",line:"#2b2b38",violet:"#4c2a85",electric:"#4d8dff",paper:"#ecebf2",muted:"#9997a8"},fontFamily:{serif:["Newsreader","Georgia","serif"],sans:['"IBM Plex Sans"',"system-ui","sans-serif"]}}}};
