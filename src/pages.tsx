@@ -11,14 +11,22 @@ function Stages({t}:P){const[n,set]=useState(0);return(<>
 <div className="flex flex-wrap gap-2">{t.stages.map(([name],i)=><button key={name} aria-pressed={i===n} onClick={()=>set(i)} className={`border px-3 py-2 text-sm ${i===n?"border-electric bg-violet text-paper":"border-line"}`}>{i+1}. {name}</button>)}</div>
 <p aria-live="polite" className="mt-6 bg-graphite p-6 font-serif text-xl text-paper">{t.step} {n+1}: {t.stages[n][1]}</p></>)}
 
+const Card=({href,title,text}:{href:string;title:string;text:string})=>(
+<a href={href} className="block border border-line bg-graphite p-6 transition-colors hover:border-electric"><h3 className="text-xl">{title}</h3><p className="mt-3 text-sm leading-relaxed text-muted">{text}</p></a>);
+
 export const Home=({t}:P)=>(<>
-<div className="py-16 md:py-24"><p className="text-electric">{t.tagline}</p>
-<h1 className="mt-6 max-w-4xl text-4xl leading-tight md:text-6xl">{t.question}</h1>
-<p className="mt-8 max-w-xl text-muted">{t.intro}</p>
+<div className="grid items-center gap-12 py-12 md:py-20 lg:grid-cols-[3fr_2fr]">
+<div><p className="text-electric">{t.tagline}</p>
+<h1 className="mt-5 text-3xl leading-tight md:text-4xl">{t.question}</h1>
+<p className="mt-6 max-w-xl text-muted">{t.intro}</p>
 <div className="mt-8 flex flex-wrap gap-4"><a href="#/research" className="bg-electric px-5 py-3 font-medium text-ink">{t.explore}</a><a href="#/experiments" className="border border-line px-5 py-3">{t.how}</a></div></div>
-<Section title={t.program}>{t.programText}</Section>
-<Section title={t.pubs}>{t.noPubs}</Section>
-<Section title={t.nav.observatory}><a className="text-electric underline" href="#/observatory">{t.sample}</a></Section></>);
+<div className="border border-line bg-graphite p-6"><h2 className="text-xl">{t.method}</h2>
+<ol className="mt-5 space-y-4">{t.stages.map(([name,text],i)=><li key={name} className="flex gap-4"><span className="font-serif text-electric">{i+1}</span><div><p>{name}</p><p className="text-sm text-muted">{text}</p></div></li>)}</ol></div></div>
+<div className="grid gap-4 pb-10 md:grid-cols-3">
+<Card href="#/research" title={t.program} text={t.programText}/>
+<Card href="#/experiments" title={t.nav.experiments} text={t.demo}/>
+<Card href="#/observatory" title={t.nav.observatory} text={t.sample}/></div>
+<Section title={t.pubs}>{t.noPubs}</Section></>);
 
 export const Research=({t}:P)=>(<><Title>{t.nav.research}</Title>
 <Section title={t.program}>{t.programText}</Section><Section title={t.hyp}><List items={t.hyps}/></Section>
