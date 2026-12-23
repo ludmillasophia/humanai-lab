@@ -1,6 +1,7 @@
 import{useState,type ReactNode}from"react";
 import type{Dict}from"./locales/pt";
 import{records}from"./data";
+import{TrustDemo}from"./TrustDemo";
 type P={t:Dict};
 const Section=({title,children}:{title:string;children:ReactNode})=>(
 <section className="grid gap-4 border-t border-line py-10 md:grid-cols-[1fr_2fr]"><h2 className="text-2xl">{title}</h2><div className="max-w-prose leading-relaxed text-muted">{children}</div></section>);
@@ -33,7 +34,7 @@ export const Research=({t}:P)=>(<><Title>{t.nav.research}</Title>
 <Section title={t.method}><List items={t.stages.map(([a,b])=>`${a}: ${b}`)}/><p className="mt-6">{t.limits}</p></Section>
 <Section title={t.areas}><List items={t.areaList}/></Section><Section title={t.pubs}>{t.noPubs}</Section></>);
 
-export const Experiments=({t}:P)=>(<><Title>{t.program}</Title><p className="mb-8 text-muted">{t.demo}</p><Stages t={t}/><p className="mt-8 max-w-prose text-muted">{t.limits}</p></>);
+export const Experiments=({t}:P)=>(<><Title>{t.program}</Title><p className="mb-8 text-muted">{t.demo}</p><Stages t={t}/><p className="mt-8 max-w-prose text-muted">{t.limits}</p><TrustDemo t={t}/></>);
 
 export function Observatory({t}:P){const[q,set]=useState("");const rows=records.filter(r=>`${r.platform} ${r.plan}`.toLowerCase().includes(q.toLowerCase()));return(<>
 <Title>{t.nav.observatory}</Title><p className="mb-6 border border-electric p-4">{t.sample}</p>
