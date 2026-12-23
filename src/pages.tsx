@@ -1,6 +1,7 @@
 import{useState,type ReactNode}from"react";
 import type{Dict}from"./locales/pt";
 import{records}from"./data";
+import{AfterDemo,Literature,extra}from"./Extras";
 import{TrustDemo}from"./TrustDemo";
 import{HelpDemo}from"./HelpDemo";
 type P={t:Dict};
@@ -27,21 +28,21 @@ export const Home=({t}:P)=>(<>
 <div className="grid gap-4 pb-10 md:grid-cols-3">
 <Card href="#/research" title={t.program} text={t.programText}/>
 <Card href="#/experiments" title={t.nav.experiments} text={t.demo}/>
-<Card href="#/observatory" title={t.nav.observatory} text={t.sample}/></div>
+<Card href="#/observatory" title={t.nav.observatory} text={extra(t).obs}/></div>
 <Section title={t.pubs}>{t.noPubs}</Section></>);
 
 export const Research=({t}:P)=>(<><Title>{t.nav.research}</Title>
 <Section title={t.program}>{t.programText}</Section><Section title={t.hyp}><List items={t.hyps}/></Section>
 <Section title={t.method}><List items={t.stages.map(([a,b])=>`${a}: ${b}`)}/><p className="mt-6">{t.limits}</p></Section>
-<Section title={t.areas}><List items={t.areaList}/></Section><Section title={t.pubs}>{t.noPubs}</Section></>);
+<Section title={t.areas}><List items={t.areaList}/></Section><Section title={extra(t).lit}><Literature t={t}/></Section><Section title={t.pubs}>{t.noPubs}</Section></>);
 
-export const Experiments=({t}:P)=>(<><Title>{t.program}</Title><p className="mb-8 text-muted">{t.demo}</p><Stages t={t}/><p className="mt-8 max-w-prose text-muted">{t.limits}</p><TrustDemo t={t}/><HelpDemo t={t}/></>);
+export const Experiments=({t}:P)=>(<><Title>{t.program}</Title><p className="mb-8 text-muted">{t.demo}</p><Stages t={t}/><p className="mt-8 max-w-prose text-muted">{t.limits}</p><TrustDemo t={t}/><HelpDemo t={t}/><AfterDemo t={t}/></>);
 
 export function Observatory({t}:P){const[q,set]=useState("");const rows=records.filter(r=>`${r.platform} ${r.plan}`.toLowerCase().includes(q.toLowerCase()));return(<>
-<Title>{t.nav.observatory}</Title><p className="mb-6 border border-electric p-4">{t.sample}</p>
+<Title>{t.nav.observatory}</Title><p className="mb-6 border border-electric p-4">{extra(t).obs}</p>
 <input value={q} onChange={e=>set(e.target.value)} placeholder={t.search} aria-label={t.search} className="w-full max-w-sm border border-line bg-graphite p-3"/>
 <div className="mt-6 overflow-x-auto"><table className="w-full min-w-[640px] text-left text-sm"><thead><tr>{t.cols.map(c=><th key={c} className="border-b border-line p-3 font-medium">{c}</th>)}</tr></thead>
 <tbody>{rows.map(r=><tr key={r.platform+r.plan} className="border-b border-line text-muted">{[r.platform,r.plan,r.price,r.limit,r.country,r.updated].map((v,i)=><td key={i} className="p-3">{v}</td>)}<td className="p-3"><a className="text-electric underline" href={r.sourceUrl} target="_blank" rel="noreferrer">{t.source}</a></td></tr>)}</tbody></table></div>
 {!rows.length&&<p className="mt-4">{t.none}</p>}</>)}
 
-export const About=({t}:P)=>(<><Title>{t.nav.about}</Title><Section title={t.mission}>{t.missionText}</Section><Section title={t.vision}>{t.visionText}</Section><Section title={t.principles}><List items={t.principleList}/></Section><Section title={t.team}>{t.teamText}</Section></>);
+export const About=({t}:P)=>(<><Title>{t.nav.about}</Title><Section title={t.mission}>{t.missionText}</Section><Section title={t.vision}>{t.visionText}</Section><Section title={t.principles}><List items={t.principleList}/></Section><Section title={extra(t).history}>{extra(t).historyText}</Section><Section title={t.team}>{t.teamText}</Section></>);
